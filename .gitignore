@@ -1,6 +1,8 @@
 node_modules/
 dist/
 android/
+spendly-android/
+spendly-ios/
 ios/
 .DS_Store
 *.log

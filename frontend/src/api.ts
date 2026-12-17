@@ -1,8 +1,14 @@
+import { Capacitor } from '@capacitor/core';
 import { Expense } from './types';
 
-// Backend address. Override with VITE_API_URL in a .env file,
-// e.g. http://10.0.2.2:8000 for the Android emulator.
-export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
+// Backend address.
+// - Browser and iOS simulator run on the Mac itself, so "localhost" reaches the backend.
+// - The Android emulator sees the Mac as 10.0.2.2 ("localhost" would be the emulator itself).
+// - For a real phone, set VITE_API_URL in a .env file to the Mac's local IP address.
+const defaultUrl =
+  Capacitor.getPlatform() === 'android' ? 'http://10.0.2.2:8000' : 'http://localhost:8000';
+
+export const API_URL = import.meta.env.VITE_API_URL || defaultUrl;
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const res = await fetch(`${API_URL}${path}`, {

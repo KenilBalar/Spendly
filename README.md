@@ -7,6 +7,14 @@ The mobile/web app is built with **Ionic React, TypeScript and Capacitor**, and 
 Ionic React app (web / Android / iOS)  ──HTTP/JSON──▶  FastAPI (Python)  ──▶  SQLite
 ```
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/expenses.png" width="250" alt="Expense list" />
+  <img src="docs/screenshots/add-expense.png" width="250" alt="Add expense form" />
+  <img src="docs/screenshots/stats.png" width="250" alt="Statistics" />
+</p>
+
 ## Features
 
 - Add expenses with a title, amount, category and date (validated in the app and on the server)
