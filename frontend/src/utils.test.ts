@@ -3,9 +3,9 @@ import { thisMonth, totalOf, totalsByCategory } from './utils';
 import { Expense } from './types';
 
 const sample: Expense[] = [
-  { id: '1', title: 'Lunch', amount: 8.5, category: 'Food', date: '2026-12-02' },
-  { id: '2', title: 'Groceries', amount: 23.1, category: 'Food', date: '2026-12-10' },
-  { id: '3', title: 'Cinema', amount: 12, category: 'Fun', date: '2026-11-28' },
+  { id: 1, title: 'Lunch', amount: 8.5, category: 'Food', date: '2026-12-02' },
+  { id: 2, title: 'Groceries', amount: 23.1, category: 'Food', date: '2026-12-10' },
+  { id: 3, title: 'Cinema', amount: 12, category: 'Fun', date: '2026-11-28' },
 ];
 
 describe('utils', () => {

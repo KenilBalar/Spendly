@@ -3,7 +3,7 @@ export type Category = 'Food' | 'Transport' | 'Shopping' | 'Bills' | 'Fun' | 'Ot
 export const CATEGORIES: Category[] = ['Food', 'Transport', 'Shopping', 'Bills', 'Fun', 'Other'];
 
 export interface Expense {
-  id: string;
+  id: number;
   title: string;
   amount: number;
   category: Category;

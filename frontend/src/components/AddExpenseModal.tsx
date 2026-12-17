@@ -20,13 +20,22 @@ const AddExpenseModal = ({ isOpen, onClose }: Props) => {
 
   const reset = () => { setTitle(''); setAmount(''); setCategory('Food'); setDate(today()); setError(''); };
 
-  const save = () => {
+  const [saving, setSaving] = useState(false);
+
+  const save = async () => {
     const value = parseFloat(amount.replace(',', '.'));
     if (!title.trim()) return setError('Please enter a title.');
     if (isNaN(value) || value <= 0) return setError('Please enter an amount greater than 0.');
-    addExpense({ title: title.trim(), amount: Math.round(value * 100) / 100, category, date });
-    reset();
-    onClose();
+    setSaving(true);
+    try {
+      await addExpense({ title: title.trim(), amount: Math.round(value * 100) / 100, category, date });
+      reset();
+      onClose();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not save the expense.');
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -35,7 +44,7 @@ const AddExpenseModal = ({ isOpen, onClose }: Props) => {
         <IonToolbar>
           <IonButtons slot="start"><IonButton onClick={onClose}>Cancel</IonButton></IonButtons>
           <IonTitle>New expense</IonTitle>
-          <IonButtons slot="end"><IonButton strong onClick={save}>Save</IonButton></IonButtons>
+          <IonButtons slot="end"><IonButton strong onClick={save} disabled={saving}>Save</IonButton></IonButtons>
         </IonToolbar>
       </IonHeader>
       <IonContent className="ion-padding">

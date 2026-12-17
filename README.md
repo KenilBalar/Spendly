@@ -1,58 +1,98 @@
 # Spendly 💶
 
-A small cross-platform expense tracker built with **Ionic React**, **TypeScript** and **Capacitor**.
-It runs in the browser and can be packaged as a native Android or iOS app.
+A full-stack, cross-platform expense tracker.
+The mobile/web app is built with **Ionic React, TypeScript and Capacitor**, and it talks to a **Python FastAPI** REST backend that stores data in **SQLite**.
+
+```
+Ionic React app (web / Android / iOS)  ──HTTP/JSON──▶  FastAPI (Python)  ──▶  SQLite
+```
 
 ## Features
 
-- Add expenses with a title, amount, category and date (modal form with validation)
-- Swipe an item to delete it, with toast feedback
-- Search expenses by title or category
-- Monthly total card, plus a statistics tab with a breakdown per category
-- Dark mode toggle
-- Data stays on the device (localStorage)
-- Unit tests for the calculation logic (Vitest)
+- Add expenses with a title, amount, category and date (validated in the app and on the server)
+- Swipe to delete, pull to refresh, search by title or category
+- Monthly total and a per-category statistics tab
+- Dark mode
+- REST API with automatic interactive docs (Swagger UI at `/docs`)
+- Tests for both parts: Vitest (frontend) and pytest (backend)
 
 ## Tech stack
 
-| Area | Tools |
-|------|-------|
-| UI | Ionic Framework 8, React 18 |
-| Language | TypeScript |
-| Routing | Ionic React Router (tabs) |
-| State | React Context + custom hook |
-| Build | Vite |
-| Native | Capacitor 6 |
-| Tests | Vitest |
-
-## Getting started
-
-```bash
-npm install
-npm run dev        # start the dev server at http://localhost:5173
-npm test           # run the unit tests
-npm run build      # production build into /dist
-```
-
-### Run on Android
-
-```bash
-npm install @capacitor/android
-npx cap add android
-npm run build && npx cap sync
-npx cap open android
-```
+| Layer | Tools |
+|-------|-------|
+| Frontend | Ionic 8, React 18, TypeScript, Vite |
+| Native | Capacitor 6 (Android & iOS) |
+| Backend | Python 3.10+, FastAPI, Pydantic, Uvicorn |
+| Database | SQLite |
+| Tests | Vitest, pytest |
 
 ## Project structure
 
 ```
-src/
-├── App.tsx                    # Tabs and routing
-├── components/AddExpenseModal.tsx
-├── hooks/useExpenses.tsx      # Context, state and persistence
-├── pages/                     # Expenses, Stats, Settings
-├── utils.ts                   # Formatting and totals
-└── utils.test.ts              # Unit tests
+spendly/
+├── frontend/          # Ionic React + Capacitor app
+│   └── src/
+│       ├── api.ts             # HTTP client for the backend
+│       ├── hooks/useExpenses.tsx
+│       ├── pages/             # Expenses, Stats, Settings
+│       └── components/
+└── backend/           # Python FastAPI service
+    ├── app/
+    │   ├── main.py            # API endpoints
+    │   ├── schemas.py         # Pydantic models (validation)
+    │   └── database.py        # SQLite setup
+    └── tests/test_api.py
+```
+
+## API endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/expenses` | List all expenses |
+| POST | `/expenses` | Create an expense |
+| DELETE | `/expenses/{id}` | Delete one expense |
+| DELETE | `/expenses` | Delete all expenses |
+| GET | `/stats` | Totals overall, this month and per category |
+| GET | `/health` | Health check |
+
+## Getting started
+
+### 1. Backend
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload    # http://localhost:8000, docs at /docs
+pytest                           # run the tests
+```
+
+### 2. Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev                      # http://localhost:5173
+npm test
+```
+
+The app calls `http://localhost:8000` by default. To change it, create `frontend/.env`:
+
+```
+VITE_API_URL=http://10.0.2.2:8000   # Android emulator → your computer
+```
+
+On a real phone, use your computer's local IP address and start the backend with `uvicorn app.main:app --host 0.0.0.0`.
+
+### 3. Run on Android / iOS
+
+```bash
+cd frontend
+npm install @capacitor/android      # or @capacitor/ios (needs a Mac with Xcode)
+npx cap add android                 # or: npx cap add ios
+npm run build && npx cap sync
+npx cap open android                # or: npx cap open ios
 ```
 
 ## Author
